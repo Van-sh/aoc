@@ -4,17 +4,18 @@ import (
 	"bufio"
 	"log"
 	"os"
+	"path"
 	"slices"
 	"strconv"
 	"time"
 )
 
-const PATH = "inputs/day01/input.txt"
+var inputPath = path.Join("inputs", "day01", "input.txt")
 
 func task1() {
-	file, err := os.Open(PATH)
+	file, err := os.Open(inputPath)
 	if err != nil {
-		panic(err)
+		log.Panic(err)
 	}
 	defer file.Close()
 
@@ -35,7 +36,6 @@ func task1() {
 	}
 	if err := scanner.Err(); err != nil {
 		log.Panic(err)
-		panic(err)
 	}
 
 	maxIds := []int{}
@@ -59,7 +59,7 @@ func task1() {
 		result *= id
 	}
 
-	log.Printf("%d", result)
+	log.Println(result)
 }
 
 func main() {

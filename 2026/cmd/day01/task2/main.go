@@ -5,17 +5,18 @@ import (
 	"log"
 	"math"
 	"os"
+	"path"
 	"slices"
 	"strconv"
 	"time"
 )
 
-const PATH = "inputs/day01/input.txt"
+var inputPath = path.Join("inputs", "day01", "input.txt")
 
 func task2() {
-	file, err := os.Open(PATH)
+	file, err := os.Open(inputPath)
 	if err != nil {
-		panic(err)
+		log.Panic(err)
 	}
 	defer file.Close()
 
@@ -36,7 +37,6 @@ func task2() {
 	}
 	if err := scanner.Err(); err != nil {
 		log.Panic(err)
-		panic(err)
 	}
 
 	minIds := []int{}
@@ -60,7 +60,7 @@ func task2() {
 		result *= id
 	}
 
-	log.Printf("%d", result)
+	log.Println(result)
 }
 
 func main() {
