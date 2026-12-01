@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3"
+
+tasks:
+  "day1-1": go run ./cmd/day01/task1/
+  "day1-2": go run ./cmd/day01/task2/
