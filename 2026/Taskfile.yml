@@ -5,3 +5,5 @@ version: "3"
 tasks:
   "day1-1": go run ./cmd/day01/task1/
   "day1-2": go run ./cmd/day01/task2/
+  "day2-1": go run ./cmd/day02/task1/
+  "day2-2": go run ./cmd/day02/task2/
