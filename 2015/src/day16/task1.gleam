@@ -1,11 +1,9 @@
 import gleam/dict
-import gleam/int
 import gleam/io
 import gleam/list
 import gleam/result
 import gleam/string
-import gleam/time/duration
-import gleam/time/timestamp
+import pocket_watch
 import simplifile
 
 const path: String = "inputs/day16/input.txt"
@@ -59,18 +57,6 @@ fn task1() -> Nil {
 }
 
 pub fn main() -> Nil {
-  let start = timestamp.system_time()
-
+  use <- pocket_watch.callback(fn(elapsed) { io.println("Done in " <> elapsed) })
   task1()
-
-  let #(seconds, nanoseconds) =
-    timestamp.difference(start, timestamp.system_time())
-    |> duration.to_seconds_and_nanoseconds()
-  io.println(
-    "Done in "
-    <> int.to_string(seconds)
-    <> "s and "
-    <> int.to_string(nanoseconds) |> string.pad_start(9, "0")
-    <> "ns",
-  )
 }
