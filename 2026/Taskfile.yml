@@ -7,3 +7,5 @@ tasks:
   "day1-2": go run ./cmd/day01/task2/
   "day2-1": go run ./cmd/day02/task1/
   "day2-2": go run ./cmd/day02/task2/
+  "day3-1": go run ./cmd/day03/task1/
+  "day3-2": go run ./cmd/day03/task2/
