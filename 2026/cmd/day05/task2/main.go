@@ -62,24 +62,6 @@ func main() {
 	log.Printf("Done in %v\n", time.Since(start))
 }
 
-func dfsInstructions(buttons []string, visitedValues map[int]bool, currSet []string) {
-	for _, button := range buttons {
-		currSet = append(currSet, button)
-		value := calculateValueForInstructions(currSet)
-		if visited, ok := visitedValues[value]; (ok && visited) || value/10_000 > 0 {
-			currSet = currSet[:len(currSet)-1]
-			continue
-		}
-		log.Println(currSet, value)
-
-		visitedValues[value] = true
-
-		dfsInstructions(buttons, visitedValues, currSet)
-
-		currSet = currSet[:len(currSet)-1]
-	}
-}
-
 func calculateValueForInstructions(instructions []string) int {
 	result := 0
 	for _, instruction := range instructions {
