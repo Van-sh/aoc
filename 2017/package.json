@@ -40,6 +40,8 @@
       "day17-2": "bun src/day17/task2.ts",
       "day18-1": "bun src/day18/task1.ts",
       "day18-2": "bun src/day18/task2.ts",
+      "day19-1": "bun src/day19/task1.ts",
+      "day19-2": "bun src/day19/task2.ts",
       "format": "oxfmt",
       "lint": "oxlint",
       "typecheck": "tsc"
