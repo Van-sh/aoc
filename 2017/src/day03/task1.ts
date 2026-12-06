@@ -13,7 +13,7 @@ async function task1() {
       direction: "right",
    } satisfies State as State;
 
-   while (state.value != input) {
+   while (state.value !== input) {
       state.value++;
       switch (state.direction) {
          case "left":

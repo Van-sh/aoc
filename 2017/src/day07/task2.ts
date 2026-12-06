@@ -50,7 +50,7 @@ function solve(name: string): number {
       const anomalyIdx =
          childrenWeights[0] === childrenWeights[1]
             ? childrenWeights.findIndex((w, _, arr) => w !== arr[0])
-            : childrenWeights[0] == childrenWeights[2]
+            : childrenWeights[0] === childrenWeights[2]
               ? 1
               : 0;
 

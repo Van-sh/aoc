@@ -11,7 +11,7 @@ async function task2() {
          let segments = statement!.split(" ");
 
          let register = segments[0]!;
-         let isIncrement = segments[1]! == "inc";
+         let isIncrement = segments[1]! === "inc";
          let change = +segments[2]!;
 
          let conditionSegments = condition!.split(" ");
@@ -28,10 +28,10 @@ async function task2() {
             let runInstruction = false;
             switch (condition[1]) {
                case "==":
-                  runInstruction = registers.getOrInsert(condition[0], 0) == condition[2];
+                  runInstruction = registers.getOrInsert(condition[0], 0) === condition[2];
                   break;
                case "!=":
-                  runInstruction = registers.getOrInsert(condition[0], 0) != condition[2];
+                  runInstruction = registers.getOrInsert(condition[0], 0) !== condition[2];
                   break;
                case "<":
                   runInstruction = registers.getOrInsert(condition[0], 0) < condition[2];

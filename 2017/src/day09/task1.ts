@@ -11,12 +11,12 @@ async function task1() {
    for (let i = 0; i < input.length; i++) {
       const character = input.charAt(i);
 
-      if (character == "!") {
+      if (character === "!") {
          i += 1;
          continue;
       }
       if (isGarbage) {
-         if (character == ">") {
+         if (character === ">") {
             isGarbage = false;
          }
          continue;
