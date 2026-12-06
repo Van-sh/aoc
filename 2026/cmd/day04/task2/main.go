@@ -2,7 +2,7 @@ package main
 
 import (
 	"bytes"
-	"log"
+	"fmt"
 	"os"
 	"path"
 	"slices"
@@ -14,7 +14,7 @@ var inputPath = path.Join("inputs", "day04", "input.txt")
 func task2() {
 	input, err := os.ReadFile(inputPath)
 	if err != nil {
-		log.Panic(err)
+		panic(err)
 	}
 	input = bytes.ReplaceAll(input, []byte{'\n'}, []byte{})
 
@@ -41,11 +41,11 @@ width:
 		break
 	}
 
-	log.Println(result)
+	fmt.Println(result)
 }
 
 func main() {
 	start := time.Now()
 	task2()
-	log.Printf("Done in %v\n", time.Since(start))
+	fmt.Printf("Done in %v\n", time.Since(start))
 }

@@ -2,7 +2,7 @@ package main
 
 import (
 	"bufio"
-	"log"
+	"fmt"
 	"os"
 	"path"
 	"slices"
@@ -15,7 +15,7 @@ var inputPath = path.Join("inputs", "day01", "input.txt")
 func task1() {
 	file, err := os.Open(inputPath)
 	if err != nil {
-		log.Panic(err)
+		panic(err)
 	}
 	defer file.Close()
 
@@ -25,7 +25,7 @@ func task1() {
 		line := scanner.Text()
 		id, err := strconv.Atoi(line)
 		if err != nil {
-			log.Panicf("Unexpected line: %v", line)
+			panic(fmt.Sprintf("Unexpected line: %v", line))
 		}
 
 		if val, ok := counts[id]; ok {
@@ -35,7 +35,7 @@ func task1() {
 		}
 	}
 	if err := scanner.Err(); err != nil {
-		log.Panic(err)
+		panic(err)
 	}
 
 	maxIds := []int{}
@@ -59,11 +59,11 @@ func task1() {
 		result *= id
 	}
 
-	log.Println(result)
+	fmt.Println(result)
 }
 
 func main() {
 	start := time.Now()
 	task1()
-	log.Printf("Done in %v\n", time.Since(start))
+	fmt.Printf("Done in %v\n", time.Since(start))
 }

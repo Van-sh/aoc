@@ -2,7 +2,7 @@ package main
 
 import (
 	"bufio"
-	"log"
+	"fmt"
 	"os"
 	"path"
 	"time"
@@ -13,7 +13,7 @@ var inputPath = path.Join("inputs", "day03", "input.txt")
 func task2() {
 	file, err := os.Open(inputPath)
 	if err != nil {
-		log.Panic(err)
+		panic(err)
 	}
 	defer file.Close()
 
@@ -29,7 +29,7 @@ func task2() {
 		treeGrid = append(treeGrid, treeRow)
 	}
 	if err := scanner.Err(); err != nil {
-		log.Panic(err)
+		panic(err)
 	}
 
 	result := 0
@@ -53,11 +53,11 @@ func task2() {
 		}
 	}
 
-	log.Println(result)
+	fmt.Println(result)
 }
 
 func main() {
 	start := time.Now()
 	task2()
-	log.Printf("Done in %v\n", time.Since(start))
+	fmt.Printf("Done in %v\n", time.Since(start))
 }

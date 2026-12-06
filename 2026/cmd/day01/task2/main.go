@@ -2,7 +2,7 @@ package main
 
 import (
 	"bufio"
-	"log"
+	"fmt"
 	"math"
 	"os"
 	"path"
@@ -16,7 +16,7 @@ var inputPath = path.Join("inputs", "day01", "input.txt")
 func task2() {
 	file, err := os.Open(inputPath)
 	if err != nil {
-		log.Panic(err)
+		panic(err)
 	}
 	defer file.Close()
 
@@ -26,7 +26,7 @@ func task2() {
 		line := scanner.Text()
 		id, err := strconv.Atoi(line)
 		if err != nil {
-			log.Panicf("Unexpected line: %v", line)
+			panic(fmt.Sprintf("Unexpected line: %v", line))
 		}
 
 		if val, ok := counts[id]; ok {
@@ -36,7 +36,7 @@ func task2() {
 		}
 	}
 	if err := scanner.Err(); err != nil {
-		log.Panic(err)
+		panic(err)
 	}
 
 	minIds := []int{}
@@ -60,11 +60,11 @@ func task2() {
 		result *= id
 	}
 
-	log.Println(result)
+	fmt.Println(result)
 }
 
 func main() {
 	start := time.Now()
 	task2()
-	log.Printf("Done in %v\n", time.Since(start))
+	fmt.Printf("Done in %v\n", time.Since(start))
 }

@@ -2,7 +2,7 @@ package main
 
 import (
 	"bytes"
-	"log"
+	"fmt"
 	"os"
 	"path"
 	"time"
@@ -15,7 +15,7 @@ var distances = initDistances()
 func task1() {
 	input, err := os.ReadFile(inputPath)
 	if err != nil {
-		log.Panic(err)
+		panic(err)
 	}
 	input = bytes.TrimSpace(input)
 
@@ -25,13 +25,7 @@ func task1() {
 		result += distances[currentColor][color]
 		currentColor = color
 	}
-	log.Println(result)
-}
-
-func main() {
-	start := time.Now()
-	task1()
-	log.Printf("Done in %v\n", time.Since(start))
+	fmt.Println(result)
 }
 
 func initDistances() map[byte]map[byte]int {
@@ -47,4 +41,10 @@ func initDistances() map[byte]map[byte]int {
 		}
 	}
 	return dist
+}
+
+func main() {
+	start := time.Now()
+	task1()
+	fmt.Printf("Done in %v\n", time.Since(start))
 }

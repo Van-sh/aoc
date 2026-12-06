@@ -1,7 +1,7 @@
 package main
 
 import (
-	"log"
+	"fmt"
 	"os"
 	"path"
 	"slices"
@@ -15,7 +15,7 @@ var inputPath = path.Join("inputs", "day05", "input.txt")
 func task2() {
 	input, err := os.ReadFile(inputPath)
 	if err != nil {
-		log.Panic(err)
+		panic(err)
 	}
 	inputString := string(input)
 	buttons := []instruction{}
@@ -32,7 +32,7 @@ func task2() {
 		if a, ok := strings.CutPrefix(button, "*"); ok {
 			num, err := strconv.Atoi(a)
 			if err != nil {
-				log.Panic(err)
+				panic(err)
 			}
 			buttons = append(buttons, &multiply{num})
 			continue
@@ -40,7 +40,7 @@ func task2() {
 		if a, ok := strings.CutPrefix(button, "/"); ok {
 			num, err := strconv.Atoi(a)
 			if err != nil {
-				log.Panic(err)
+				panic(err)
 			}
 			buttons = append(buttons, &divide{num})
 			continue
@@ -48,18 +48,18 @@ func task2() {
 		if sections := strings.Split(button, "->"); len(sections) == 2 {
 			from, err := strconv.Atoi(sections[0])
 			if err != nil {
-				log.Panic(err)
+				panic(err)
 			}
 			to, err := strconv.Atoi(sections[1])
 			if err != nil {
-				log.Panic(err)
+				panic(err)
 			}
 			buttons = append(buttons, &replace{from, to})
 			continue
 		}
 		num, err := strconv.Atoi(button)
 		if err != nil {
-			log.Panic(err)
+			panic(err)
 		}
 		buttons = append(buttons, &appendDigit{num})
 	}
@@ -94,13 +94,7 @@ func task2() {
 		result += value
 	}
 
-	log.Println(result)
-}
-
-func main() {
-	start := time.Now()
-	task2()
-	log.Printf("Done in %v\n", time.Since(start))
+	fmt.Println(result)
 }
 
 type instruction interface {
@@ -174,4 +168,10 @@ func (_ *octal) compute(num int) int {
 		tmp /= 8
 	}
 	return num
+}
+
+func main() {
+	start := time.Now()
+	task2()
+	fmt.Printf("Done in %v\n", time.Since(start))
 }
