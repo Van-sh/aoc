@@ -25,7 +25,7 @@ func task1() {
 		line := scanner.Text()
 		id, err := strconv.Atoi(line)
 		if err != nil {
-			panic(fmt.Sprintf("Unexpected line: %v", line))
+			panic(fmt.Errorf("Unexpected line: %v", line))
 		}
 
 		if val, ok := counts[id]; ok {
