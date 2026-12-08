@@ -5,7 +5,6 @@ import (
 	"math"
 	"os"
 	"path"
-	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -13,7 +12,7 @@ import (
 
 var inputPath = path.Join("inputs", "day08", "input.txt")
 
-const SECURITY_CHANGES = 100000000000000
+const SECURITY_CHANGES = 100_000_000_000_000
 
 func task2() {
 	input, err := os.ReadFile(inputPath)
@@ -45,25 +44,20 @@ func task2() {
 	}
 
 	passwordStart += SECURITY_CHANGES
-	n := int(math.Sqrt(float64(2 * (passwordStart + passwordLength))))
 
-	builder := strings.Builder{}
-	builder.Grow(2 * n)
-	builder.WriteString(seed)
+	result := strings.Builder{}
+	for i := passwordStart; i < passwordStart+passwordLength; i++ {
+		idx := i
+		for idx > len(seed) {
+			distance := idx - len(seed)
+			n := int(math.Ceil((math.Sqrt(float64(8*distance+1)) - 1) / 2))
 
-	for i := 0; builder.Len() < 2*n; i++ {
-		toAdd := []rune(builder.String()[i : i+i+1])
-		slices.Reverse(toAdd)
-		builder.WriteString(string(toAdd))
+			idx = n*(n+1)/2 - distance + n
+		}
+		result.WriteString(seed[idx-1 : idx])
 	}
 
-	start := n + n + 2 + (len(seed) + n*(n+1)/2 - passwordStart)
-	end := n + n + 2 + (len(seed) + n*(n+1)/2 - passwordStart - passwordLength)
-	tmp := []rune(builder.String()[end:start])
-	slices.Reverse(tmp)
-	result := string(tmp)
-	
-	fmt.Println(result)
+	fmt.Println(result.String())
 }
 
 func main() {

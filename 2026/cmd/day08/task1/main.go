@@ -2,9 +2,9 @@ package main
 
 import (
 	"fmt"
+	"math"
 	"os"
 	"path"
-	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -41,18 +41,19 @@ func task1() {
 		panic(err)
 	}
 
-	builder := strings.Builder{}
-	builder.Grow(passwordStart + passwordLength)
-	builder.WriteString(seed)
+	result := strings.Builder{}
+	for i := passwordStart; i < passwordStart+passwordLength; i++ {
+		idx := i
+		for idx > len(seed) {
+			distance := idx - len(seed)
+			n := int(math.Ceil((math.Sqrt(float64(8*distance+1)) - 1) / 2))
 
-	for i := 0; builder.Len() < passwordStart+passwordLength; i++ {
-		toAdd := []rune(builder.String()[i : i+i+1])
-		slices.Reverse(toAdd)
-		builder.WriteString(string(toAdd))
+			idx = n*(n+1)/2 - distance + n
+		}
+		result.WriteString(seed[idx-1 : idx])
 	}
 
-	result := builder.String()[passwordStart-1 : passwordStart+passwordLength-1]
-	fmt.Println(result)
+	fmt.Println(result.String())
 }
 
 func main() {
