@@ -42,15 +42,15 @@ func task1() {
 	}
 
 	result := strings.Builder{}
-	for i := passwordStart; i < passwordStart+passwordLength; i++ {
+	for i := passwordStart - 1; i < passwordStart+passwordLength-1; i++ {
 		idx := i
-		for idx > len(seed) {
+		for idx > len(seed)-1 {
 			distance := idx - len(seed)
-			n := int(math.Ceil((math.Sqrt(float64(8*distance+1)) - 1) / 2))
+			n := int((math.Sqrt(float64(8*distance+1)) - 1) / 2)
 
-			idx = n*(n+1)/2 - distance + n
+			idx = n*(n+5)/2 - distance
 		}
-		result.WriteString(seed[idx-1 : idx])
+		result.WriteString(seed[idx : idx+1])
 	}
 
 	fmt.Println(result.String())
