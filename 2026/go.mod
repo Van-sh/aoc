@@ -4,6 +4,8 @@ go 1.27.3
 
 tool github.com/go-task/task/v3/cmd/task
 
+require github.com/emirpasic/gods/v2 v2.0.0-alpha
+
 require (
 	cel.dev/expr v0.25.2 // indirect
 	charm.land/bubbles/v2 v2.1.1 // indirect
