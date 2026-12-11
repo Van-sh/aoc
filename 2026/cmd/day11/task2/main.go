@@ -69,7 +69,7 @@ func task2() {
 	}
 
 	accs := []intRange{{TARGET, TARGET}}
-	for i, stmt := range slices.Backward(statements) {
+	for _, stmt := range slices.Backward(statements) {
 		switch stmt := stmt.(type) {
 		case *statementWithoutCondition:
 			for i, acc := range accs {
@@ -116,7 +116,6 @@ func task2() {
 			newAccs = nil
 			runtime.GC()
 		}
-		fmt.Printf("end of loop %v/%v [%v]\n", len(statements)-i, len(statements), len(accs))
 	}
 
 	result := 0
@@ -127,28 +126,36 @@ func task2() {
 }
 
 func getAcceptedRange(acc intRange, stmt statementWithCondition) (intRange, bool) {
-	if acc.start <= stmt.breakpoint && stmt.breakpoint <= acc.end {
-		if (stmt.breakpoint != acc.start && stmt.check(acc.start)) || !stmt.check(acc.end) {
-			return intRange{stmt.breakpoint, acc.end}, true
-		} else {
-			return intRange{acc.start, stmt.breakpoint}, true
-		}
-	} else if stmt.check(acc.start) { // breakpoint is not in the middle so either end works for both
+	startCheck := stmt.check(acc.start)
+	endCheck := stmt.check(acc.end)
+	if startCheck && endCheck {
 		return acc, true
 	}
+
+	switch {
+	case startCheck:
+		return intRange{acc.start, stmt.breakpoint}, true
+	case endCheck:
+		return intRange{stmt.breakpoint, acc.end}, true
+	}
+
 	return intRange{}, false
 }
 
 func getBrokenRange(acc intRange, stmt statementWithCondition) (intRange, bool) {
-	if acc.start <= stmt.breakpoint && stmt.breakpoint <= acc.end {
-		if (stmt.breakpoint != acc.start && !stmt.check(acc.start)) || stmt.check(acc.end) {
-			return intRange{acc.start, stmt.breakpoint}, true
-		} else {
-			return intRange{stmt.breakpoint, acc.end}, true
-		}
-	} else if !stmt.check(acc.start) { // breakpoint is not in the middle so either end works for both
+	startCheck := stmt.check(acc.start)
+	endCheck := stmt.check(acc.end)
+	if !startCheck && !endCheck {
 		return acc, true
 	}
+
+	switch {
+	case !startCheck:
+		return intRange{acc.start, stmt.breakpoint}, true
+	case !endCheck:
+		return intRange{stmt.breakpoint, acc.end}, true
+	}
+
 	return intRange{}, false
 }
 
