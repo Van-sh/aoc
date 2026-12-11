@@ -128,35 +128,31 @@ func task2() {
 func getAcceptedRange(acc intRange, stmt statementWithCondition) (intRange, bool) {
 	startCheck := stmt.check(acc.start)
 	endCheck := stmt.check(acc.end)
-	if startCheck && endCheck {
-		return acc, true
-	}
-
 	switch {
+	case startCheck && endCheck:
+		return acc, true
 	case startCheck:
 		return intRange{acc.start, stmt.breakpoint}, true
 	case endCheck:
 		return intRange{stmt.breakpoint, acc.end}, true
+	default:
+		return intRange{}, false
 	}
-
-	return intRange{}, false
 }
 
 func getBrokenRange(acc intRange, stmt statementWithCondition) (intRange, bool) {
 	startCheck := stmt.check(acc.start)
 	endCheck := stmt.check(acc.end)
-	if !startCheck && !endCheck {
-		return acc, true
-	}
-
 	switch {
+	case !startCheck && !endCheck:
+		return acc, true
 	case !startCheck:
 		return intRange{acc.start, stmt.breakpoint}, true
 	case !endCheck:
 		return intRange{stmt.breakpoint, acc.end}, true
+	default:
+		return intRange{}, false
 	}
-
-	return intRange{}, false
 }
 
 type intRange struct {
